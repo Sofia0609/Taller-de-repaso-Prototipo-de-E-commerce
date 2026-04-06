@@ -282,12 +282,59 @@ function mostrarProductos() {
 
         const botonAgregar = document.createElement("button");
         botonAgregar.textContent = "Agregar al Carrito";
+        botonAgregar.addEventListener("click", function(){
+            botonAgregar.textContent = "Agregado al Carrito";
+            botonAgregar.classList.toggle("botonAgregado");
+            boton.disabled = true;
+        });
         cardProducto.appendChild(botonAgregar);
+
+        if (producto.reseñas.length > 0) {
+            const botonReseñas = document.createElement("button");
+            botonReseñas.textContent = "Mostrar Reseñas";
+
+            const contenedorReseñas = document.createElement("div");
+            contenedorReseñas.style.display = "none";
+
+            producto.reseñas.forEach(reseña => {
+                const divReseña = document.createElement("div");
+                
+                const usuario = document.createElement("p");
+                usuario.textContent = reseña.usuario;
+                
+                const texto = document.createElement("p");
+                texto.textContent = reseña.texto;
+                
+                const fecha = document.createElement("p");
+                fecha.textContent = reseña.fecha;
+                
+                divReseña.appendChild(usuario);
+                divReseña.appendChild(texto);
+                divReseña.appendChild(fecha);
+                contenedorReseñas.appendChild(divReseña);
+            });
+
+            botonReseñas.addEventListener("click", function() {
+                if (contenedorReseñas.style.display === "none") {
+                    contenedorReseñas.style.display = "block";
+                    botonReseñas.textContent = "Ocultar Reseñas";
+                } else {
+                    contenedorReseñas.style.display = "none";
+                    botonReseñas.textContent = "Mostrar Reseñas";
+                }
+            });
+
+            cardProducto.appendChild(botonReseñas);
+            cardProducto.appendChild(contenedorReseñas);
+        } else {
+            const noHayReseñas = document.createElement("p");
+            noHayReseñas.textContent = "No hay reseñas para mostrar";
+            cardProducto.appendChild(noHayReseñas);
+        }
 
         catalogo.appendChild(cardProducto);
 
     });
 }
 
-
- mostrarProductos();
+mostrarProductos();
