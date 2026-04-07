@@ -287,6 +287,11 @@ function mostrarProductos() {
             botonAgregar.classList.add("buttonAgregado");
             botonAgregar.disabled = true;
         });
+        botonAgregar.addEventListener("click", () => {
+            botonAgregar.textContent = "Producto Agregado";
+            botonAgregar.classList.add("buttonAgregado");
+            botonAgregar.disabled = true;
+        });
         cardProducto.appendChild(botonAgregar);
 
         const reseñasContainer = document.createElement("div");
