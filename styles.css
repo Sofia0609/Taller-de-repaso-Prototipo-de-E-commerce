@@ -9,8 +9,8 @@ body {
     padding: 25px;
     display: flex;
     flex-wrap: wrap;
-    gap: 30px;
-    justify-content: center;
+    gap: 50px;
+    justify-content: start;
 }
 
 .card-producto {
