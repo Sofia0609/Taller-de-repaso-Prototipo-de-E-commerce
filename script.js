@@ -282,12 +282,59 @@ function mostrarProductos() {
 
         const botonAgregar = document.createElement("button");
         botonAgregar.textContent = "Agregar al Carrito";
+        botonAgregar.addEventListener("click", () => {
+            botonAgregar.textContent = "Producto Agregado";
+            botonAgregar.classList.add("buttonAgregado");
+            botonAgregar.disabled = true;
+        });
         cardProducto.appendChild(botonAgregar);
+
+        const reseñasContainer = document.createElement("div");
+        reseñasContainer.className = "contenedor-reseñas";
+        cardProducto.appendChild(reseñasContainer);
+
+        if (producto.reseñas.length > 0) {
+            const botonReseñas = document.createElement("button");
+            botonReseñas.textContent = "Ver Reseñas";
+            botonReseñas.addEventListener("click", () => {
+                mostrarReseñas(producto, reseñasContainer, botonReseñas);
+            });
+            cardProducto.appendChild(botonReseñas);
+        } else {
+            const noHayReseñas = document.createElement("p");
+            noHayReseñas.textContent = "No hay reseñas disponibles";
+            cardProducto.appendChild(noHayReseñas);
+        }
 
         catalogo.appendChild(cardProducto);
 
     });
 }
 
+function mostrarReseñas(producto, container, botonReseñas) {
+    
+    if (container.childElementCount > 0) {
+        container.textContent = "";
+        botonReseñas.textContent = "Ver Reseñas";
+        return;
+    }
 
- mostrarProductos();
+    producto.reseñas.forEach(reseña => {
+        const reseñaNombre = document.createElement("h4");
+        reseñaNombre.textContent = reseña.usuario;
+        container.appendChild(reseñaNombre);
+
+        const reseñaTexto = document.createElement("p");
+        reseñaTexto.textContent = reseña.texto;
+        container.appendChild(reseñaTexto);
+
+        const reseñaFecha = document.createElement("p");
+        reseñaFecha.textContent = reseña.fecha;
+        reseñaFecha.className = "reseña-fecha";
+        container.appendChild(reseñaFecha);
+    });
+
+    botonReseñas.textContent = "Ocultar Reseñas";
+}
+
+mostrarProductos();
